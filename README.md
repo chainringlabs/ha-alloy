@@ -10,12 +10,20 @@ Loki server.
 
 ## Install
 
+[![Add this repository to your Home Assistant instance.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fchainringlabs%2Fha-alloy)
+
+Click the button, or add the repository by hand:
+
 1. In Home Assistant, open **Settings → Apps → App store**.
 2. Open the menu (⋮, top right) → **Repositories**.
-3. Add `https://github.com/tgrecojr/ha-alloy`.
-4. Install **Grafana Alloy**.
-5. On the **Configuration** tab set **Loki push URL**, for example
-   `http://loki.example.com:3100/loki/api/v1/push`, then start the app.
+3. Add `https://github.com/chainringlabs/ha-alloy`.
+
+Then:
+
+1. Install **Grafana Alloy** from the store.
+2. On the **Configuration** tab set **Loki push URL**, for example
+   `http://loki.example.com:3100/loki/api/v1/push`.
+3. Start the app.
 
 Options, labels and troubleshooting are in [alloy/DOCS.md](alloy/DOCS.md).
 
@@ -31,7 +39,7 @@ Options, labels and troubleshooting are in [alloy/DOCS.md](alloy/DOCS.md).
   on amd64 and aarch64: it starts the built image next to a real Loki, writes
   marker entries to a systemd journal, and fails unless they arrive in Loki
   with the expected labels.
-- Merges to `main` publish `ghcr.io/tgrecojr/ha-alloy:<version>`. Home
+- Merges to `main` publish `ghcr.io/chainringlabs/ha-alloy:<version>`. Home
   Assistant then offers the update.
 
 ## Develop
@@ -53,3 +61,6 @@ next Renovate bump keeps the fourth component; remove it then.
 ## License
 
 [MIT](LICENSE)
+
+Grafana Alloy and its logo are trademarks of Grafana Labs. This project is not
+affiliated with or endorsed by Grafana Labs.
