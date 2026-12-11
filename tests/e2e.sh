@@ -122,7 +122,7 @@ run_scenario() {
         fail "${name}: unexpected labels: ${labels}"
     fi
 
-    # The endpoint behind the Supervisor watchdog and the Docker HEALTHCHECK.
+    # The endpoint the Docker HEALTHCHECK polls.
     if docker compose exec -T app curl -fsS http://127.0.0.1:12345/-/ready >/dev/null; then
         echo "ok: ${name}: /-/ready responds"
     else

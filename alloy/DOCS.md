@@ -42,7 +42,9 @@ Example queries:
 - On first start the app ships the last 12 hours of the journal. After that it
   remembers its position across restarts and updates.
 - If Loki is unreachable, Alloy retries and resumes when it returns.
-- Supervisor restarts the app if Alloy stops answering its health endpoint.
+- The image has a Docker health check on Alloy's readiness endpoint. With
+  **Watchdog** enabled on the app's Info tab, Supervisor restarts the app when
+  it turns unhealthy.
 
 ## Debug UI
 

@@ -12,7 +12,6 @@ arch:
   - amd64
 init: false
 startup: services
-boot: auto
 # Maps the host's systemd journal read-only into the container. Every HA
 # component logs there, so this is the only log source the app needs.
 journald: true
@@ -22,7 +21,6 @@ ports:
   12345/tcp: null
 ports_description:
   12345/tcp: Alloy debug UI (no authentication)
-watchdog: http://[HOST]:[PORT:12345]/-/ready
 options:
   loki_url: null
   host_label: homeassistant
