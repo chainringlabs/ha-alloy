@@ -12,6 +12,7 @@
     "github-actions"
   ],
   "labels": ["dependencies"],
+  "ignorePaths": ["**/node_modules/**"],
   "customManagers": [
     {
       "customType": "regex",
