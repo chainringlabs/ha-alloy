@@ -37,6 +37,8 @@ The journal holds the logs of HA Core, Supervisor, every app and the host OS.
   container that writes journal files with `systemd-journal-remote`).
 - `.github/workflows/ci.yaml` — Lint, e2e on amd64 and aarch64, then publish to
   GHCR on pushes to `main`.
+- `.github/workflows/ghcr-retention.yml` — Weekly prune of the three GHCR
+  packages: keeps `latest` and the 5 most recent version tags.
 - `.github/renovate.json` — Dependency updates and Alloy automerge.
 
 ### Rules that are easy to break
