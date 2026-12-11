@@ -2,7 +2,7 @@
 name: Grafana Alloy
 # Mirrors the bundled Grafana Alloy version. Renovate bumps this together with
 # the FROM line in the Dockerfile, and tests/e2e.sh fails if they disagree.
-version: "1.22.1-1"
+version: "1.22.1.1"
 slug: alloy
 description: Ship all Home Assistant logs (Core, Supervisor, apps and host) to Loki
 url: https://github.com/tgrecojr/ha-alloy

@@ -45,8 +45,10 @@ shellcheck tests/e2e.sh alloy/rootfs/etc/services.d/alloy/*
 ```
 
 To release a change that does not come with a new Alloy version, add a numeric
-suffix to `version` in `alloy/config.yaml` (`1.22.1-1`) and add a
-`CHANGELOG.md` entry. The next Renovate bump keeps the suffix; remove it then.
+fourth component to `version` in `alloy/config.yaml` (`1.22.1.1`) and add a
+`CHANGELOG.md` entry. Do not use a hyphen (`1.22.1-1`): Home Assistant reads
+that as a pre-release older than `1.22.1` and never offers the update. The
+next Renovate bump keeps the fourth component; remove it then.
 
 ## License
 
