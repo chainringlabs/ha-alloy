@@ -11,8 +11,8 @@ on:
     - cron: "17 6 * * 1"
   workflow_dispatch:
 
-permissions:
-  contents: read
+# Nothing by default; each job asks for what it needs.
+permissions: {}
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -24,9 +24,20 @@ env:
   ARCHITECTURES: '["amd64", "aarch64"]'
 
 jobs:
+  # actionlint and zizmor over this repository's workflows. Reports as
+  # `Workflow lint / Workflows`.
+  workflow-lint:
+    name: Workflow lint
+    permissions:
+      contents: read
+    uses: chainringlabs/ci/.github/workflows/workflow-lint.yml@53ff7fbbab7f22710cd4a14ce42967600a252c02 # v2.3.0
+
   lint:
     name: Lint
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
       - name: Check out the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -58,6 +69,9 @@ jobs:
   e2e:
     name: End-to-end (${{ matrix.arch }})
     runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
       matrix:
@@ -78,14 +92,17 @@ jobs:
       - name: Ship journal entries to Loki
         run: tests/e2e.sh "${IMAGE_NAME}:ci"
 
-  # Everything below runs only for pushes to main, after lint and e2e pass.
+  # Everything below runs only for pushes to main, after the lints and e2e pass.
   # It publishes ghcr.io/<owner>/ha-alloy:<version>, which Home Assistant pulls.
 
   prepare:
     name: Prepare publish
-    needs: [lint, e2e]
+    needs: [workflow-lint, lint, e2e]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
     outputs:
       matrix: ${{ steps.matrix.outputs.matrix }}
       version: ${{ steps.info.outputs.version }}
@@ -114,6 +131,7 @@ jobs:
     name: Publish ${{ matrix.arch }} image
     needs: prepare
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
     permissions:
       contents: read
       id-token: write # Cosign signing
@@ -149,6 +167,7 @@ jobs:
     name: Publish multi-arch manifest
     needs: [prepare, publish]
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     permissions:
       id-token: write # Cosign signing
       packages: write # Push to GHCR
