@@ -1,0 +1,23 @@
+configuration:
+  loki_url:
+    name: Loki push URL
+    description: >-
+      Full URL of the Loki push endpoint, for example
+      http://loki.example.com:3100/loki/api/v1/push
+  host_label:
+    name: Host label
+    description: Value of the `host` label attached to every log line.
+  log_level:
+    name: Alloy log level
+    description: Verbosity of Alloy's own logs.
+  loki_username:
+    name: Loki username
+    description: Basic auth username. Leave empty if Loki has no authentication.
+  loki_password:
+    name: Loki password
+    description: Basic auth password. Leave empty if Loki has no authentication.
+  loki_tenant_id:
+    name: Loki tenant ID
+    description: Sent as X-Scope-OrgID. Leave empty for single-tenant Loki.
+network:
+  12345/tcp: Alloy debug UI (no authentication)

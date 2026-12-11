@@ -1,0 +1,5 @@
+{
+  "loki_url": "http://loki:3100/loki/api/v1/push",
+  "host_label": "e2e-no-auth",
+  "log_level": "info"
+}

@@ -1,0 +1,49 @@
+// Reads the host systemd journal and forwards it to loki.write.default,
+// which is defined by one of the files in /etc/alloy/write/.
+// Values come from environment variables set by the service run script.
+
+logging {
+  level  = sys.env("ALLOY_LOG_LEVEL")
+  format = "logfmt"
+}
+
+loki.relabel "journal" {
+  forward_to = []
+
+  rule {
+    source_labels = ["__journal__systemd_unit"]
+    target_label  = "unit"
+  }
+
+  rule {
+    source_labels = ["__journal__hostname"]
+    target_label  = "hostname"
+  }
+
+  rule {
+    source_labels = ["__journal_syslog_identifier"]
+    target_label  = "syslog_identifier"
+  }
+
+  // Docker container name: homeassistant, hassio_supervisor, addon_<slug>, ...
+  rule {
+    source_labels = ["__journal_container_name"]
+    target_label  = "container_name"
+  }
+
+  rule {
+    source_labels = ["__journal_priority_keyword"]
+    target_label  = "level"
+  }
+}
+
+loki.source.journal "host" {
+  path          = sys.env("JOURNAL_PATH")
+  max_age       = "12h"
+  relabel_rules = loki.relabel.journal.rules
+  forward_to    = [loki.write.default.receiver]
+  labels        = {
+    job  = "journal",
+    host = sys.env("HOST_LABEL"),
+  }
+}
