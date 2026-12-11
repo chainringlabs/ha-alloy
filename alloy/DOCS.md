@@ -69,4 +69,4 @@ port for `12345/tcp` under **Configuration → Network**, then open
 
 ## Support
 
-Open an issue at <https://github.com/tgrecojr/ha-alloy/issues>.
+Open an issue at <https://github.com/chainringlabs/ha-alloy/issues>.

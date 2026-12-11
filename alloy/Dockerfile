@@ -18,5 +18,5 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
 LABEL \
     org.opencontainers.image.title="Home Assistant App: Grafana Alloy" \
     org.opencontainers.image.description="Ship Home Assistant logs to Loki with Grafana Alloy" \
-    org.opencontainers.image.source="https://github.com/tgrecojr/ha-alloy" \
+    org.opencontainers.image.source="https://github.com/chainringlabs/ha-alloy" \
     org.opencontainers.image.licenses="MIT"
