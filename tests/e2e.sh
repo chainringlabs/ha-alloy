@@ -115,11 +115,15 @@ run_scenario() {
     fi
     echo "ok: ${name}: marker reached Loki after ~${i}s"
 
-    local expected='{"unit":"docker.service","hostname":"homeassistant","syslog_identifier":"homeassistant","container_name":"homeassistant","level":"warning"}'
+    local expected='{"unit":"docker.service","hostname":"homeassistant","syslog_identifier":"homeassistant","container_name":"homeassistant"}'
     if jq -e --argjson want "${expected}" 'contains($want)' <<<"${labels}" >/dev/null; then
         echo "ok: ${name}: labels are correct"
     else
         fail "${name}: unexpected labels: ${labels}"
+    fi
+    # Journal priority must not become a level label; see journal.alloy.
+    if jq -e 'has("level")' <<<"${labels}" >/dev/null; then
+        fail "${name}: stream has a level label: ${labels}"
     fi
 
     # The endpoint the Docker HEALTHCHECK polls.

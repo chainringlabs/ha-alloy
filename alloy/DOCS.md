@@ -27,15 +27,19 @@ Leave the three optional settings empty if your Loki has no authentication.
 | `unit` | systemd unit, e.g. `docker.service` |
 | `syslog_identifier` | process or container identifier |
 | `container_name` | Docker container: `homeassistant`, `hassio_supervisor`, `addon_<slug>`, … |
-| `level` | journal priority: `debug`, `info`, `notice`, `warning`, `error`, … |
 
 Example queries:
 
 ```logql
 {host="homeassistant", container_name="homeassistant"}
 {host="homeassistant", container_name="hassio_supervisor"} |= "ERROR"
-{host="homeassistant", level=~"error|crit|alert|emerg"}
+{host="homeassistant"} | detected_level="error"
 ```
+
+There is no `level` label. Docker records everything a container writes to
+stderr as journal priority "error", so the priority is not a reliable severity.
+Loki detects the level from the log text instead and exposes it as
+`detected_level`.
 
 ## Behavior
 

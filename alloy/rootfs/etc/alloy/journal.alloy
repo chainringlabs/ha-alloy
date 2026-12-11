@@ -31,10 +31,10 @@ loki.relabel "journal" {
     target_label  = "container_name"
   }
 
-  rule {
-    source_labels = ["__journal_priority_keyword"]
-    target_label  = "level"
-  }
+  // No level label on purpose. Docker records everything a container writes
+  // to stderr as journal priority "error", and most Home Assistant containers
+  // log to stderr, so the priority says nothing about severity. Without the
+  // label, Loki detects the level from the log text (detected_level).
 }
 
 loki.source.journal "host" {
