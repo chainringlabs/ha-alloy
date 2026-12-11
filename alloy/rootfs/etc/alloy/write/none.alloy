@@ -1,0 +1,8 @@
+// Loki endpoint without authentication.
+
+loki.write "default" {
+  endpoint {
+    url       = sys.env("LOKI_URL")
+    tenant_id = sys.env("LOKI_TENANT_ID")
+  }
+}

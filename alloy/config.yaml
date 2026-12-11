@@ -1,0 +1,36 @@
+# https://developers.home-assistant.io/docs/apps/configuration
+name: Grafana Alloy
+# Mirrors the bundled Grafana Alloy version. Renovate bumps this together with
+# the FROM line in the Dockerfile, and tests/e2e.sh fails if they disagree.
+version: "1.22.1"
+slug: alloy
+description: Ship all Home Assistant logs (Core, Supervisor, apps and host) to Loki
+url: https://github.com/tgrecojr/ha-alloy
+image: ghcr.io/tgrecojr/ha-alloy
+arch:
+  - aarch64
+  - amd64
+init: false
+startup: services
+boot: auto
+# Maps the host's systemd journal read-only into the container. Every HA
+# component logs there, so this is the only log source the app needs.
+journald: true
+ports:
+  # Alloy debug UI. Unauthenticated, so not published on the host by default;
+  # set a host port in the app's Network settings to reach it.
+  12345/tcp: null
+ports_description:
+  12345/tcp: Alloy debug UI (no authentication)
+watchdog: http://[HOST]:[PORT:12345]/-/ready
+options:
+  loki_url: null
+  host_label: homeassistant
+  log_level: info
+schema:
+  loki_url: url
+  host_label: match(^[A-Za-z0-9_.-]+$)
+  log_level: list(debug|info|warn|error)
+  loki_username: str?
+  loki_password: password?
+  loki_tenant_id: str?

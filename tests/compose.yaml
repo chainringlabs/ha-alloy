@@ -1,0 +1,29 @@
+# Stack used by tests/e2e.sh. Not for production use.
+name: ha-alloy-e2e
+
+services:
+  loki:
+    image: grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e
+    command: ["-config.file=/etc/loki/local-config.yaml"]
+    ports:
+      - "127.0.0.1::3100"
+
+  # Run on demand: docker compose run journal-fixture --output=/journal/x.journal -
+  journal-fixture:
+    build: ./journal-fixture
+    profiles: ["tools"]
+    volumes:
+      - journal:/journal
+
+  # Mounts mirror what Supervisor provides: options at /data/options.json and
+  # the host journal read-only at /var/log/journal (`journald: true`).
+  app:
+    image: ${APP_IMAGE:?set APP_IMAGE to the image under test}
+    depends_on:
+      - loki
+    volumes:
+      - ${OPTIONS_FILE:-./fixtures/options-no-auth.json}:/data/options.json:ro
+      - journal:/var/log/journal:ro
+
+volumes:
+  journal:

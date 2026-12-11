@@ -1,0 +1,13 @@
+// Loki endpoint with HTTP basic authentication.
+
+loki.write "default" {
+  endpoint {
+    url       = sys.env("LOKI_URL")
+    tenant_id = sys.env("LOKI_TENANT_ID")
+
+    basic_auth {
+      username = sys.env("LOKI_USERNAME")
+      password = sys.env("LOKI_PASSWORD")
+    }
+  }
+}

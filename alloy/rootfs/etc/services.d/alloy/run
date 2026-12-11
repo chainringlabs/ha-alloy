@@ -1,0 +1,57 @@
+#!/usr/bin/with-contenv bash
+# shellcheck shell=bash
+# Starts Alloy with the options the user set in the app's Configuration tab.
+set -euo pipefail
+
+readonly OPTIONS_FILE=/data/options.json
+readonly CONFIG_DIR=/run/alloy
+
+# Options are read straight from the file, not through the Supervisor API, so
+# the image also runs outside Home Assistant (see tests/e2e.sh).
+option() {
+    jq -r --arg key "$1" '.[$key] // empty' "${OPTIONS_FILE}"
+}
+
+LOKI_URL=$(option loki_url)
+LOKI_USERNAME=$(option loki_username)
+LOKI_PASSWORD=$(option loki_password)
+LOKI_TENANT_ID=$(option loki_tenant_id)
+HOST_LABEL=$(option host_label)
+ALLOY_LOG_LEVEL=$(option log_level)
+
+if [[ -z "${LOKI_URL}" ]]; then
+    echo "[alloy] loki_url is not set. Set it in the app configuration." >&2
+    exit 1
+fi
+
+write_config=none
+if [[ -n "${LOKI_USERNAME}" || -n "${LOKI_PASSWORD}" ]]; then
+    if [[ -z "${LOKI_USERNAME}" || -z "${LOKI_PASSWORD}" ]]; then
+        echo "[alloy] loki_username and loki_password must be set together." >&2
+        exit 1
+    fi
+    write_config=basic-auth
+fi
+
+# Persistent journals live in /var/log/journal; hosts with volatile storage
+# only have /run/log/journal.
+JOURNAL_PATH=/var/log/journal
+if [[ -z "$(ls -A "${JOURNAL_PATH}" 2>/dev/null)" ]]; then
+    JOURNAL_PATH=/run/log/journal
+fi
+
+rm -rf "${CONFIG_DIR}"
+mkdir -p "${CONFIG_DIR}"
+cp /etc/alloy/journal.alloy "/etc/alloy/write/${write_config}.alloy" "${CONFIG_DIR}/"
+
+echo "[alloy] Shipping ${JOURNAL_PATH} to ${LOKI_URL} (host=${HOST_LABEL:-homeassistant}, auth=${write_config})"
+
+export LOKI_URL LOKI_USERNAME LOKI_PASSWORD LOKI_TENANT_ID JOURNAL_PATH
+export HOST_LABEL="${HOST_LABEL:-homeassistant}"
+export ALLOY_LOG_LEVEL="${ALLOY_LOG_LEVEL:-info}"
+
+exec /usr/bin/alloy run \
+    --server.http.listen-addr=0.0.0.0:12345 \
+    --storage.path=/data/alloy \
+    --disable-reporting \
+    "${CONFIG_DIR}"

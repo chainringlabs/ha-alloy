@@ -1,0 +1,8 @@
+{
+  "loki_url": "http://loki:3100/loki/api/v1/push",
+  "host_label": "e2e-basic-auth",
+  "log_level": "info",
+  "loki_username": "e2e-user",
+  "loki_password": "not-a-real-secret",
+  "loki_tenant_id": "e2e-tenant"
+}
