@@ -1,18 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:recommended",
-    "docker:pinDigests",
-    "helpers:pinGitHubActionDigests"
-  ],
-  "enabledManagers": [
-    "custom.regex",
-    "dockerfile",
-    "docker-compose",
-    "github-actions"
-  ],
-  "labels": ["dependencies"],
-  "ignorePaths": ["**/node_modules/**"],
+  "extends": ["github>chainringlabs/renovate-config"],
   "customManagers": [
     {
       "customType": "regex",
@@ -28,22 +16,11 @@
   ],
   "packageRules": [
     {
-      "description": "One PR bumps the Alloy image in the Dockerfile and the app version in config.yaml together. tests/e2e.sh fails if they disagree.",
+      "description": "One PR of its own bumps the Alloy image in the Dockerfile and the app version in config.yaml together. tests/e2e.sh fails if they disagree. Merging it publishes the new app version. Cooldown and automerge come from the shared preset.",
       "matchPackageNames": ["grafana/alloy"],
       "groupName": "Grafana Alloy",
+      "groupSlug": "grafana-alloy",
       "commitMessageTopic": "Grafana Alloy"
-    },
-    {
-      "description": "Alloy minor and patch releases merge on their own once CI (including the end-to-end test) passes. Merging publishes the new app version. Majors wait for review.",
-      "matchPackageNames": ["grafana/alloy"],
-      "matchUpdateTypes": ["minor", "patch", "digest", "pin"],
-      "automerge": true
-    },
-    {
-      "description": "GitHub Actions: one weekly batch.",
-      "matchManagers": ["github-actions"],
-      "groupName": "GitHub Actions",
-      "schedule": ["before 8am on monday"]
     },
     {
       "description": "Runner labels are chosen by hand.",

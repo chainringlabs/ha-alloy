@@ -11,7 +11,8 @@ The journal holds the logs of HA Core, Supervisor, every app and the host OS.
 - Language: Bash (service scripts, tests), Alloy configuration syntax
 - Framework: Home Assistant app on `ghcr.io/home-assistant/base-debian` (s6-overlay)
 - Bundled software: Grafana Alloy, copied from the `grafana/alloy` image
-- CI: GitHub Actions, Home Assistant builder actions, Renovate
+- CI: GitHub Actions (shared `chainringlabs/ci` workflows where they fit), Home
+  Assistant builder actions, Renovate (shared `chainringlabs/renovate-config`)
 
 ## Commands
 
@@ -35,11 +36,16 @@ The journal holds the logs of HA Core, Supervisor, every app and the host OS.
   the Supervisor API, so the image runs outside Home Assistant for tests.
 - `tests/` — `e2e.sh` drives `compose.yaml` (Loki, the app, and a fixture
   container that writes journal files with `systemd-journal-remote`).
-- `.github/workflows/ci.yaml` — Lint, e2e on amd64 and aarch64, then publish to
-  GHCR on pushes to `main`.
-- `.github/workflows/ghcr-retention.yml` — Weekly prune of the three GHCR
-  packages: keeps `latest` and the 5 most recent version tags.
-- `.github/renovate.json` — Dependency updates and Alloy automerge.
+- `.github/workflows/ci.yaml` — Workflow lint (shared `workflow-lint.yml`), app
+  lint, e2e on amd64 and aarch64, then publish to GHCR on pushes to `main`.
+  Publishing stays local: the shared `docker-publish.yml` is amd64-only and
+  does not tag by app version, which Home Assistant needs.
+- `.github/workflows/ghcr-retention.yml` — Calls the shared
+  `ghcr-retention.yml` weekly for the three GHCR packages: keeps `latest` and
+  the 5 most recent version tags.
+- `.github/renovate.json` — Extends the shared preset (7-day cooldown,
+  automerge of aged non-major updates). Local rules only tie the app version
+  to the Alloy version; do not override the cooldown here.
 
 ### Rules that are easy to break
 

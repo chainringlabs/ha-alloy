@@ -33,8 +33,10 @@ Options, labels and troubleshooting are in [alloy/DOCS.md](alloy/DOCS.md).
   Alloy `1.22.1`.
 - [Renovate](.github/renovate.json) opens one PR per Alloy release that bumps
   the image in the `Dockerfile` and the version in `config.yaml` together.
-  Minor and patch releases merge automatically once CI passes; major releases
-  wait for review.
+  The update policy is the shared
+  [chainringlabs/renovate-config](https://github.com/chainringlabs/renovate-config)
+  preset: a release must be 7 days old, then minor and patch releases merge
+  automatically once CI passes; major releases wait for review.
 - [CI](.github/workflows/ci.yaml) lints the app, then runs an end-to-end test
   on amd64 and aarch64: it starts the built image next to a real Loki, writes
   marker entries to a systemd journal, and fails unless they arrive in Loki

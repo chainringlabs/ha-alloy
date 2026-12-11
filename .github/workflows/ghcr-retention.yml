@@ -2,46 +2,21 @@ name: GHCR retention
 
 on:
   workflow_dispatch:
-    inputs:
-      dry-run:
-        description: Report what would be deleted without deleting anything
-        type: boolean
-        default: true
   schedule:
     - cron: "0 6 * * 1" # Mondays 06:00 UTC
 
-# Nothing by default; the one job asks for what it needs.
 permissions: {}
 
 jobs:
+  # Keeps `latest` and the 5 most recent version tags of each package. Home
+  # Assistant pulls the tag of the installed app version, so recent version
+  # tags must stay for rollbacks and backup restores. `latest` on the
+  # per-architecture packages is the builder's build cache.
   prune:
-    name: Prune old GHCR versions
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
     permissions:
       packages: write
-    concurrency:
-      group: ghcr-cleanup-${{ github.repository }}
-    steps:
+    uses: chainringlabs/ci/.github/workflows/ghcr-retention.yml@53ff7fbbab7f22710cd4a14ce42967600a252c02 # v2.3.0
+    with:
       # The Home Assistant builder publishes three packages: one image per
       # architecture and the multi-arch manifest that Home Assistant pulls.
-      #
-      # Home Assistant pulls the tag of the installed app version, so recent
-      # version tags must stay for rollbacks and backup restores. `latest` is
-      # never deleted: on the per-architecture packages it is the builder's
-      # build cache.
-      #
-      # This action understands multi-arch images, Cosign signatures and
-      # attestation referrers, so deleting a parent manifest does not orphan
-      # its children. Do not swap in actions/delete-package-versions: its
-      # ignore-versions matches the digest, not the tag, and would not protect
-      # `latest`.
-      - name: Prune GHCR (keep latest + 5 most recent tagged)
-        uses: dataaxiom/ghcr-cleanup-action@ac45a8c04b1eb4b27974ca79a0a74f344c93664b # v1.3.0
-        with:
-          packages: ha-alloy,amd64-ha-alloy,aarch64-ha-alloy
-          keep-n-tagged: 5
-          exclude-tags: latest
-          delete-untagged: true
-          # Scheduled runs have no inputs and delete for real.
-          dry-run: ${{ inputs.dry-run || false }}
+      packages: ha-alloy,amd64-ha-alloy,aarch64-ha-alloy
