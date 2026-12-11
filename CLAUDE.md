@@ -42,7 +42,8 @@ The journal holds the logs of HA Core, Supervisor, every app and the host OS.
 ### Rules that are easy to break
 
 - `version` in `alloy/config.yaml` must equal the Alloy version in the
-  `Dockerfile` `FROM` line (an optional `-N` suffix is allowed). `tests/e2e.sh`
+  `Dockerfile` `FROM` line (an optional fourth component such as `1.22.1.1` is allowed; never a hyphen
+  suffix, which Home Assistant sorts as older). `tests/e2e.sh`
   enforces this, and Renovate bumps both in one PR. Do not change one alone.
 - The published image tag is that version, and Home Assistant only offers an
   update when the version changes. A change users must receive needs a version

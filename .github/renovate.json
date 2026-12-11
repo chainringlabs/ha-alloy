@@ -16,7 +16,7 @@
   "customManagers": [
     {
       "customType": "regex",
-      "description": "The app version in config.yaml mirrors the Alloy version in the Dockerfile. An optional -N suffix for app-only releases is left untouched.",
+      "description": "The app version in config.yaml mirrors the Alloy version in the Dockerfile. An optional fourth component for app-only releases (1.22.1.1) is left untouched.",
       "managerFilePatterns": ["/^alloy/config\\.yaml$/"],
       "matchStrings": [
         "(?:^|\\n)version: \"(?<currentValue>\\d+\\.\\d+\\.\\d+)"

@@ -37,8 +37,14 @@ trap cleanup EXIT
 config_version=$(sed -n 's/^version: "\(.*\)"$/\1/p' ../alloy/config.yaml)
 image_version=$(docker run --rm --entrypoint alloy "${APP_IMAGE}" --version \
     | sed -n 's/^alloy, version v\([^ ]*\).*/\1/p')
-# An app-only release may add a numeric suffix, e.g. 1.22.1-1.
-if [[ "${config_version%-[0-9]*}" != "${image_version}" ]]; then
+# An app-only release adds a fourth component, e.g. 1.22.1.1. A hyphen suffix
+# (1.22.1-1) is rejected: Home Assistant reads it as a pre-release that is
+# older than 1.22.1 and never offers it as an update.
+if [[ ! "${config_version}" =~ ^([0-9]+\.[0-9]+\.[0-9]+)(\.[0-9]+)?$ ]]; then
+    fail "config.yaml version '${config_version}' must look like 1.2.3 or 1.2.3.4"
+    exit 1
+fi
+if [[ "${BASH_REMATCH[1]}" != "${image_version}" ]]; then
     fail "config.yaml version '${config_version}' does not match Alloy '${image_version}' in the image"
     exit 1
 fi
