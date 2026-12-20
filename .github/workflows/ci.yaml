@@ -30,7 +30,7 @@ jobs:
     name: Workflow lint
     permissions:
       contents: read
-    uses: chainringlabs/ci/.github/workflows/workflow-lint.yml@53ff7fbbab7f22710cd4a14ce42967600a252c02 # v2.3.0
+    uses: chainringlabs/ci/.github/workflows/workflow-lint.yml@af9c82e6ca316258ef6f23904e940f1c1afb8169 # v2.6.0
 
   lint:
     name: Lint
