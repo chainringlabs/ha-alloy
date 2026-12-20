@@ -15,7 +15,7 @@ jobs:
   prune:
     permissions:
       packages: write
-    uses: chainringlabs/ci/.github/workflows/ghcr-retention.yml@53ff7fbbab7f22710cd4a14ce42967600a252c02 # v2.3.0
+    uses: chainringlabs/ci/.github/workflows/ghcr-retention.yml@af9c82e6ca316258ef6f23904e940f1c1afb8169 # v2.6.0
     with:
       # The Home Assistant builder publishes three packages: one image per
       # architecture and the multi-arch manifest that Home Assistant pulls.
