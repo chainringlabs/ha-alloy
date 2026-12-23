@@ -1,6 +1,6 @@
 # The Alloy binary is copied from the official image. Renovate tracks this tag
 # and digest, and bumps `version` in config.yaml in the same PR.
-FROM grafana/alloy:v1.22.1@sha256:74a1164f67d9ca7aa08e2d83cbe757bfcc1347376f89b90ac41ab1b668881ee9 AS alloy
+FROM grafana/alloy:v1.23.0@sha256:b209f37fad4426ba7ce4bc9911a5b4db3d369502543558845c7d3699fd48fb74 AS alloy
 
 # Debian rather than the Alpine base: Alloy is a glibc binary and loads
 # libsystemd at runtime to read the journal. The base ships s6-overlay,
