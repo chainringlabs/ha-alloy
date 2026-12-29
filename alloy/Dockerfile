@@ -5,7 +5,7 @@ FROM grafana/alloy:v1.23.0@sha256:b209f37fad4426ba7ce4bc9911a5b4db3d369502543558
 # Debian rather than the Alpine base: Alloy is a glibc binary and loads
 # libsystemd at runtime to read the journal. The base ships s6-overlay,
 # libsystemd, jq and curl, so nothing needs installing.
-FROM ghcr.io/home-assistant/base-debian:trixie@sha256:a7e1db1748f4b3c2d5c01d680f5f85ab32bfd3a0d320d1a9647e6a74e049ed9e
+FROM ghcr.io/home-assistant/base-debian:trixie@sha256:f64ce2354b2f73aedf2ee1530034adeb35de738bec88d30693c3c4ce36c7e9a9
 
 COPY --from=alloy /bin/alloy /usr/bin/alloy
 COPY rootfs /
